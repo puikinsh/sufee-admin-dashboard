@@ -1,4 +1,5 @@
 // Widget Manager Component - Dashboard widgets functionality
+import { bindTraffic } from './traffic.js';
 import { WorldMap } from './world-map.js';
 
 export class WidgetManager {
@@ -238,6 +239,8 @@ export class WidgetManager {
 
     try {
       const ctx = trafficCanvas.getContext('2d');
+      const styles = getComputedStyle(trafficCanvas);
+      this.unbindTraffic?.();
 
       // Destroy existing chart if it exists
       if (this.charts.has('trafficChart')) {
@@ -247,23 +250,23 @@ export class WidgetManager {
       const chart = new this.Chart(ctx, {
         type: 'line',
         data: {
-          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+          labels: [],
           datasets: [
             {
               label: 'Visits',
-              data: [65, 59, 84, 84, 51, 55, 40, 58, 72, 69],
-              borderColor: '#007bff',
-              backgroundColor: 'rgba(0, 123, 255, 0.1)',
+              data: [],
+              borderColor: styles.getPropertyValue('--bs-primary'),
+              backgroundColor: `rgba(${styles.getPropertyValue('--bs-primary-rgb')}, .1)`,
               fill: true,
               tension: 0.4,
               pointRadius: 4,
               pointHoverRadius: 6
             },
             {
-              label: 'Unique Visits',
-              data: [28, 48, 40, 59, 86, 27, 90, 45, 62, 58],
-              borderColor: '#28a745',
-              backgroundColor: 'rgba(40, 167, 69, 0.1)',
+              label: 'Pageviews',
+              data: [],
+              borderColor: styles.getPropertyValue('--bs-success'),
+              backgroundColor: `rgba(${styles.getPropertyValue('--bs-success-rgb')}, .1)`,
               fill: true,
               tension: 0.4,
               pointRadius: 4,
@@ -276,7 +279,7 @@ export class WidgetManager {
           maintainAspectRatio: false,
           plugins: {
             legend: {
-              display: false
+              display: true
             },
             tooltip: {
               mode: 'index',
@@ -290,16 +293,16 @@ export class WidgetManager {
                 display: false
               },
               ticks: {
-                color: '#6c757d'
+                color: () => this.Chart.defaults.color
               }
             },
             y: {
               display: true,
               grid: {
-                color: 'rgba(0,0,0,0.1)'
+                color: () => this.Chart.defaults.borderColor
               },
               ticks: {
-                color: '#6c757d'
+                color: () => this.Chart.defaults.color
               }
             }
           },
@@ -317,7 +320,7 @@ export class WidgetManager {
       });
 
       this.charts.set('trafficChart', chart);
-      // Traffic chart created successfully
+      this.unbindTraffic = bindTraffic(chart);
     } catch {
       // Failed to initialize traffic chart
     }
@@ -364,6 +367,7 @@ export class WidgetManager {
   }
 
   destroy() {
+    this.unbindTraffic?.();
     // Destroy all charts
     this.charts.forEach(chart => {
       if (chart && typeof chart.destroy === 'function') {

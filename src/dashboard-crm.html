@@ -529,130 +529,7 @@
                                                         <th>Actions</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            <div class="d-flex align-items-center">
-                                                                <img
-                                                                    src="images/avatar/1.jpg"
-                                                                    alt="Avatar"
-                                                                    class="rounded-circle me-2"
-                                                                    width="32"
-                                                                    height="32"
-                                                                />
-                                                                <div>
-                                                                    <div class="fw-semibold">Sarah Johnson</div>
-                                                                    <small class="text-muted">sarah.j@email.com</small>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td>Tech Solutions Inc.</td>
-                                                        <td><span class="badge bg-success">Active</span></td>
-                                                        <td>$15,250</td>
-                                                        <td>
-                                                            <div class="btn-group btn-group-sm" role="group">
-                                                                <button class="btn btn-outline-secondary" title="View">
-                                                                    <i class="fas fa-eye"></i>
-                                                                </button>
-                                                                <button class="btn btn-outline-secondary" title="Edit">
-                                                                    <i class="fas fa-edit"></i>
-                                                                </button>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>
-                                                            <div class="d-flex align-items-center">
-                                                                <img
-                                                                    src="images/avatar/2.jpg"
-                                                                    alt="Avatar"
-                                                                    class="rounded-circle me-2"
-                                                                    width="32"
-                                                                    height="32"
-                                                                />
-                                                                <div>
-                                                                    <div class="fw-semibold">Michael Chen</div>
-                                                                    <small class="text-muted">m.chen@company.com</small>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td>Global Imports LLC</td>
-                                                        <td><span class="badge bg-warning">Pending</span></td>
-                                                        <td>$8,900</td>
-                                                        <td>
-                                                            <div class="btn-group btn-group-sm" role="group">
-                                                                <button class="btn btn-outline-secondary" title="View">
-                                                                    <i class="fas fa-eye"></i>
-                                                                </button>
-                                                                <button class="btn btn-outline-secondary" title="Edit">
-                                                                    <i class="fas fa-edit"></i>
-                                                                </button>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>
-                                                            <div class="d-flex align-items-center">
-                                                                <img
-                                                                    src="images/avatar/3.jpg"
-                                                                    alt="Avatar"
-                                                                    class="rounded-circle me-2"
-                                                                    width="32"
-                                                                    height="32"
-                                                                />
-                                                                <div>
-                                                                    <div class="fw-semibold">Emma Wilson</div>
-                                                                    <small class="text-muted">emma.w@design.co</small>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td>Creative Agency</td>
-                                                        <td><span class="badge bg-success">Active</span></td>
-                                                        <td>$22,400</td>
-                                                        <td>
-                                                            <div class="btn-group btn-group-sm" role="group">
-                                                                <button class="btn btn-outline-secondary" title="View">
-                                                                    <i class="fas fa-eye"></i>
-                                                                </button>
-                                                                <button class="btn btn-outline-secondary" title="Edit">
-                                                                    <i class="fas fa-edit"></i>
-                                                                </button>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>
-                                                            <div class="d-flex align-items-center">
-                                                                <img
-                                                                    src="images/avatar/4.jpg"
-                                                                    alt="Avatar"
-                                                                    class="rounded-circle me-2"
-                                                                    width="32"
-                                                                    height="32"
-                                                                />
-                                                                <div>
-                                                                    <div class="fw-semibold">Robert Taylor</div>
-                                                                    <small class="text-muted">
-                                                                        r.taylor@retail.net
-                                                                    </small>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td>Retail Partners</td>
-                                                        <td><span class="badge bg-danger">Inactive</span></td>
-                                                        <td>$5,600</td>
-                                                        <td>
-                                                            <div class="btn-group btn-group-sm" role="group">
-                                                                <button class="btn btn-outline-secondary" title="View">
-                                                                    <i class="fas fa-eye"></i>
-                                                                </button>
-                                                                <button class="btn btn-outline-secondary" title="Edit">
-                                                                    <i class="fas fa-edit"></i>
-                                                                </button>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
+                                                {{> crm-customers}}
                                             </table>
                                         </div>
                                     </div>
@@ -966,6 +843,7 @@
         <script type="module">
             // Import Chart.js
             import Chart from 'chart.js/auto';
+            import { crm } from './scripts/components/actions.js';
 
             // Initialize charts when DOM is ready AND partials are loaded
             function initializeCharts() {
@@ -1265,6 +1143,7 @@
 
                 if (allElementsExist) {
                     initializeCharts();
+                    crm(Chart);
                 } else {
                     // Wait a bit and try again
                     setTimeout(waitForPartials, 100);

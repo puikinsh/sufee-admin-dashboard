@@ -9,7 +9,11 @@ export function initializeBreadcrumb() {
     return;
   }
 
-  const pageTitle = breadcrumbSection.dataset.breadcrumbTitle || 'Page';
+  const tool = new URLSearchParams(window.location.search).get('tool');
+  const currentTool = [...document.querySelectorAll('#toolsSubmenu [data-tool]')].find(
+    link => link.dataset.tool === tool
+  );
+  const pageTitle = currentTool ? 'Tools' : breadcrumbSection.dataset.breadcrumbTitle || 'Page';
   const pagePath = breadcrumbSection.dataset.breadcrumbPath || '';
 
   // Parse the path (format: "Section|Page|Subpage")
@@ -52,4 +56,11 @@ export function initializeBreadcrumb() {
     `;
 
   breadcrumbSection.outerHTML = html;
+  if (currentTool) {
+    const item = document.createElement('li');
+    item.className = 'breadcrumb-item active';
+    item.setAttribute('aria-current', 'page');
+    item.textContent = currentTool.querySelector('.nav-text').textContent;
+    document.querySelector('.breadcrumb-section ol').append(item);
+  }
 }

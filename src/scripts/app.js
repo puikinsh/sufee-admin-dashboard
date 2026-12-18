@@ -1,5 +1,6 @@
 // Main Application Class - Modern Sufee Admin Dashboard
 
+import { bindHeader, bindNotes } from './components/header.js';
 import { UserMenu } from './components/user-menu.js';
 import { ThemeManager } from './components/theme-manager.js';
 
@@ -28,6 +29,8 @@ export class App {
   // guaranteed to exist by the time we get here — no setTimeout needed.
   onPartialsReady() {
     this.setupSidebarControlsOnce();
+    bindHeader();
+    bindNotes();
     this.components.get('theme')?.bindToggle();
   }
 
@@ -173,9 +176,6 @@ export class App {
     // Mark as initialized
     this.sidebarControlsInitialized = true;
 
-    // Search toggle functionality
-    this.setupSearchToggle();
-
     // Close sidebar on outside click (mobile)
     document.addEventListener('click', e => {
       if (this.isMobile) {
@@ -192,30 +192,6 @@ export class App {
 
     // Restore sidebar state from localStorage
     this.restoreSidebarState();
-  }
-
-  setupSearchToggle() {
-    const searchToggle = document.getElementById('searchToggle');
-    const searchClose = document.getElementById('searchClose');
-    const searchForm = document.querySelector('.search-form');
-
-    if (searchToggle && searchForm) {
-      searchToggle.addEventListener('click', e => {
-        e.preventDefault();
-        searchForm.classList.remove('d-none');
-        const input = searchForm.querySelector('input');
-        if (input) {
-          setTimeout(() => input.focus(), 100);
-        }
-      });
-    }
-
-    if (searchClose && searchForm) {
-      searchClose.addEventListener('click', e => {
-        e.preventDefault();
-        searchForm.classList.add('d-none');
-      });
-    }
   }
 
   toggleSidebarCollapse() {
@@ -410,26 +386,11 @@ export class App {
   }
 
   handleKeyboardShortcuts(event) {
-    // Ctrl/Cmd + K for search
-    if ((event.ctrlKey || event.metaKey) && event.key === 'k') {
-      event.preventDefault();
-      const search = this.components.get('search');
-      if (search) {
-        search.focus();
-      }
-    }
-
     // Escape key handlers
     if (event.key === 'Escape') {
       // Close mobile sidebar
       if (this.isMobile && document.getElementById('sidebar')?.classList.contains('show')) {
         this.closeMobileSidebar();
-      }
-
-      // Close search form
-      const searchForm = document.querySelector('.search-form');
-      if (searchForm && !searchForm.classList.contains('d-none')) {
-        searchForm.classList.add('d-none');
       }
     }
 

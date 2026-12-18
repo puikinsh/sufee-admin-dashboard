@@ -5,6 +5,17 @@ All notable changes to the Sufee Admin Dashboard Template will be documented in 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.3.0] - 2026-12-18
+
+- Add Lead pipeline to the existing menu, linked to local sample records.
+- Expand the page builder to 33 components, editable project files, 24 blocks and interactive HTML downloads.
+- Connect board deadlines, reminders, inbox drafts, bulk archive, team chat, notifications and invoice previews.
+- Add the **Audience performance** report with filters, CSV export and an offline analyst that links to the underlying records.
+- Switch traffic periods, compare totals and export the selected series as CSV.
+- Add a [dashboard builder and page templates](DASHBOARD.md) inside Sufee. Reorder and hide existing sections, save layouts locally and export reusable HTML.
+- Add dark mode, Spanish and Arabic display preferences, responsive table actions and browser regression coverage.
+- Refresh dependencies and document the static and source editions separately.
+
 ## [3.2.1] - 2026-11-16
 
 Maintenance release: dependencies and Bootstrap brought up to date. No visual changes.

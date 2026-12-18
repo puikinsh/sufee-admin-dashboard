@@ -8,6 +8,20 @@ copy-paste. v3.0 modernizes the visual language and strips ~1,800 lines of legac
 
 [View Live Demo →](https://preview.colorlib.com/theme/sufee/)
 
+## Try the Sufee dashboard
+
+Switch traffic periods, compare totals and export the selected series as CSV. Open **Audience
+performance** in Reports and select **Ask analyst** to explore the sample data.
+
+**[Sufee 3.3.0](https://github.com/puikinsh/sufee-admin-dashboard/releases/tag/v3.3.0)** ·
+[Try Lead pipeline](https://preview.colorlib.com/theme/sufee/index.html?tool=focus) ·
+[33 components](https://sufee.colorlib.com/components/) ·
+[Page builder](https://preview.colorlib.com/theme/sufee/index.html?tool=templates) ·
+[Guides](https://sufee.colorlib.com/docs/)
+
+The [dashboard guide](DASHBOARD.md) covers local setup, rearranging dashboard sections, exporting
+HTML and running the browser tests.
+
 ## What's New in v3.0
 
 ### Design system
@@ -156,7 +170,7 @@ come with premium support, regular updates, and everything you need for client p
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/your-repo/sufee-admin-dashboard.git
+   git clone https://github.com/puikinsh/sufee-admin-dashboard.git
    cd sufee-admin-dashboard
    ```
 

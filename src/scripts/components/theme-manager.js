@@ -1,75 +1,82 @@
-// Theme Manager — toggles light/dark via Bootstrap 5.3's `data-bs-theme`.
-//
-// Lifecycle:
-//   constructor() runs immediately and applies the saved/system theme to
-//     <html> so the page paints correctly from first frame.
-//   bindToggle() wires up the header button, called from
-//     App.onPartialsReady() once the partial is in the DOM.
-
-const STORAGE_KEY = 'sufee-theme';
+// Use the shared preference as the source of truth. Migrate an existing
+// Sufee setting once. Removing the shared value restores system mode.
+const key = 'sufee-desk-theme';
+const brandKey = 'sufee-desk-appearance-v1';
 
 export class ThemeManager {
   constructor() {
-    this.currentTheme = this.resolveInitialTheme();
-    this.applyTheme(this.currentTheme);
-    this.watchSystemPreference();
-  }
-
-  resolveInitialTheme() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') {
-      return saved;
+    this.system = window.matchMedia('(prefers-color-scheme: dark)');
+    try {
+      const legacy = localStorage.getItem('sufee-theme');
+      if (!localStorage.getItem(key) && ['light', 'dark'].includes(legacy)) {
+        window.legacyPreferences.setMode(legacy);
+      }
+      if (legacy) {
+        localStorage.removeItem('sufee-theme');
+      }
+    } catch {
+      /* Use the system theme */
     }
-    if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light';
-  }
-
-  watchSystemPreference() {
-    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
-    if (!mq) {
-      return;
-    }
-    mq.addEventListener('change', e => {
-      // Only follow the system if the user hasn't picked a theme manually.
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        this.applyTheme(e.matches ? 'dark' : 'light');
+    this.sync();
+    window.addEventListener('legacychange', ({ detail }) => this.applyTheme(detail.theme));
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) {
+        this.sync();
+      }
+    });
+    window.addEventListener('storage', e => {
+      if (!e.key || e.key === key || e.key === brandKey) {
+        this.sync();
       }
     });
   }
 
-  // Called by App.onPartialsReady() after the header partial is injected.
+  sync() {
+    const style = document.documentElement.style;
+    let mode = '';
+    style.removeProperty('--sufee-accent');
+    try {
+      mode = window.legacyPreferences?.mode ?? localStorage.getItem(key);
+      const color = JSON.parse(localStorage.getItem(brandKey))?.accent;
+      if (/^#[0-9a-f]{6}$/i.test(color)) {
+        style.setProperty('--sufee-accent', color);
+      }
+    } catch {
+      /* Use defaults */
+    }
+    this.applyTheme(
+      ['dark', 'light'].includes(mode) ? mode : this.system.matches ? 'dark' : 'light'
+    );
+  }
+
   bindToggle() {
-    const button = document.querySelector('[data-theme-toggle]');
-    if (!button) {
+    this.button = document.querySelector('[data-theme-toggle]');
+    if (!this.button) {
       return;
     }
-    this.updateToggleAppearance(button, this.currentTheme);
-    button.addEventListener('click', () => {
-      const next = this.currentTheme === 'light' ? 'dark' : 'light';
-      this.setTheme(next);
-      this.updateToggleAppearance(button, next);
-    });
+    this.applyTheme(this.currentTheme);
+    this.button.addEventListener('click', () =>
+      this.setTheme(this.currentTheme === 'light' ? 'dark' : 'light')
+    );
   }
 
   setTheme(theme) {
-    this.currentTheme = theme;
-    this.applyTheme(theme);
-    localStorage.setItem(STORAGE_KEY, theme);
-    document.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme } }));
+    window.legacyPreferences.setMode(theme);
   }
 
   applyTheme(theme) {
-    document.documentElement.setAttribute('data-bs-theme', theme);
-  }
-
-  updateToggleAppearance(button, theme) {
-    const icon = button.querySelector('i');
-    if (icon) {
-      icon.className = theme === 'dark' ? 'fa fa-sun' : 'fa fa-moon';
+    if (this.currentTheme !== theme) {
+      document.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme } }));
     }
-    button.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    this.currentTheme = theme;
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    if (!this.button) {
+      return;
+    }
+    const dark = theme === 'dark';
+    this.button.querySelector('i').className = dark ? 'fa fa-sun' : 'fa fa-moon';
+    this.button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    this.button.setAttribute('aria-label', this.button.title);
   }
 
   getCurrentTheme() {
