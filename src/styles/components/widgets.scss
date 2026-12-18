@@ -341,3 +341,28 @@
     }
   }
 }
+
+#traffic {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.traffic-plot {
+  position: relative;
+  height: 100%;
+  min-height: 260px;
+}
+
+@media (min-width: 360px) and (max-width: 575.98px) {
+  .audience-metrics > div {
+    width: 50%;
+
+    .card-body {
+      padding: 0.75rem;
+    }
+
+    .card-text {
+      font-size: 0.8rem;
+      min-height: 2.5rem;
+    }
+  }
+}

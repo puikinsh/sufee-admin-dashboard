@@ -5,6 +5,7 @@ coverage/
 
 # Static assets that shouldn't be formatted
 public/
+browser-tests/
 *.min.js
 *.min.css
 

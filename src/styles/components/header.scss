@@ -28,38 +28,6 @@
     }
   }
 
-  // Search input
-  .search-form {
-    transition: var(--transition-slow);
-
-    &.d-none {
-      display: none !important;
-    }
-
-    &:not(.d-none) {
-      animation: slideInLeft 0.3s ease;
-    }
-
-    .form-control {
-      border: 1px solid var(--bs-border-color);
-      border-radius: var(--radius-sm);
-
-      &:focus {
-        border-color: var(--bs-primary);
-        box-shadow: var(--focus-ring);
-      }
-    }
-  }
-
-  #searchToggle {
-    transition: var(--transition-fast);
-
-    &.d-none {
-      opacity: 0;
-      transform: scale(0.8);
-    }
-  }
-
   // Header icon buttons (notifications, messages, etc.)
   .btn-link {
     border: none;
@@ -158,5 +126,82 @@
         color: var(--text-secondary);
       }
     }
+  }
+}
+
+#page-search {
+  width: min(94vw, 31rem);
+  margin: 10vh auto auto;
+  padding: 1.25rem;
+  &::backdrop {
+    background: rgb(12 22 39 / 50%);
+  }
+  [data-results] {
+    max-height: 48vh;
+    overflow-y: auto;
+  }
+}
+.header {
+  [data-update] {
+    border-inline-start: 3px solid transparent;
+  }
+  [data-update].is-new {
+    border-inline-start-color: var(--sufee-accent, var(--bs-primary));
+  }
+  [aria-current='true'] {
+    font-weight: 700;
+  }
+}
+:root[style*='--sufee-accent'] {
+  .btn-primary {
+    --bs-btn-bg: var(--sufee-accent);
+    --bs-btn-border-color: var(--sufee-accent);
+  }
+  .sidebar .nav .nav-link.active {
+    background: var(--sufee-accent);
+  }
+}
+
+[data-bs-theme='dark'] .header .btn-link.text-secondary {
+  color: var(--bs-secondary-color) !important;
+}
+
+.header .btn-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (max-width: 430px) {
+  .header .navbar > .container-fluid {
+    padding-inline: 8px !important;
+    flex-wrap: nowrap;
+  }
+
+  .header #sidebarToggleMobile {
+    margin-inline-end: 4px !important;
+    flex-shrink: 0;
+  }
+
+  .header .btn-link {
+    min-height: 40px;
+    min-width: 36px;
+    padding-inline: 4px !important;
+    margin-inline: 0 !important;
+    .fa-chevron-down,
+    .fa-angle-down {
+      display: none;
+    }
+
+    img {
+      margin-inline: 0 !important;
+    }
+  }
+
+  .header [data-updates] .dropdown-menu.show {
+    position: fixed !important;
+    inset: 62px auto auto 50% !important;
+    transform: translateX(-50%) !important;
+    max-height: calc(100dvh - 78px);
+    overflow-y: auto;
   }
 }

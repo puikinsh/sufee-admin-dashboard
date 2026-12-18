@@ -1,5 +1,7 @@
 // DataTable Component - Vanilla JS replacement for jQuery DataTables
 
+import { bindRows } from './actions.js';
+
 export class DataTable {
   constructor(table, options = {}) {
     this.table = typeof table === 'string' ? document.querySelector(table) : table;
@@ -23,6 +25,9 @@ export class DataTable {
   }
 
   init() {
+    if (this.table.id === 'exportDataTable') {
+      bindRows(this.table, this);
+    }
     this.extractData();
     this.createWrapper();
     this.createControls();

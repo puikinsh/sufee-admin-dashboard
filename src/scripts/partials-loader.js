@@ -151,12 +151,18 @@ export class PartialsLoader {
       return;
     }
 
-    const activeLink = document.querySelector(`.sidebar .nav-link[data-page="${currentPage}"]`);
+    const tool = new URLSearchParams(window.location.search).get('tool');
+    const toolLink = [...document.querySelectorAll('.sidebar [data-tool]')].find(
+      item => item.dataset.tool === tool
+    );
+    const activeLink =
+      toolLink || document.querySelector(`.sidebar .nav-link[data-page="${currentPage}"]`);
     if (!activeLink) {
       return;
     }
 
     activeLink.classList.add('active');
+    activeLink.setAttribute('aria-current', 'page');
 
     // Expand the parent collapse if the active link is in a submenu
     const parentCollapse = activeLink.closest('.collapse');
@@ -176,32 +182,6 @@ export class PartialsLoader {
     if (arrow) {
       arrow.classList.remove('fa-chevron-right');
       arrow.classList.add('fa-chevron-down');
-    }
-  }
-
-  /**
-   * Wire up header search toggle (opens/closes the inline search input).
-   * Must be called after `loadAllPartials()` resolves — sidebar toggle is
-   * handled separately by app.js to avoid duplicate listeners.
-   */
-  initializeHeader() {
-    const searchToggle = document.getElementById('searchToggle');
-    const searchForm = document.querySelector('.search-form');
-    const searchClose = document.getElementById('searchClose');
-    if (!searchToggle || !searchForm) {
-      return;
-    }
-
-    searchToggle.addEventListener('click', () => {
-      searchForm.classList.remove('d-none');
-      searchToggle.classList.add('d-none');
-    });
-
-    if (searchClose) {
-      searchClose.addEventListener('click', () => {
-        searchForm.classList.add('d-none');
-        searchToggle.classList.remove('d-none');
-      });
     }
   }
 }

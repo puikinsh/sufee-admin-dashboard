@@ -627,7 +627,11 @@
 
         <!-- Scripts -->
         <script type="module" src="/main.js"></script>
-        <script>
+        <script type="module">
+            import { bindRows } from './scripts/components/actions.js';
+            document.querySelectorAll('main table').forEach(table => {
+                if (table.querySelector('tbody button')) bindRows(table);
+            });
             // Simple check all functionality
             document.addEventListener('DOMContentLoaded', function () {
                 const checkAll = document.getElementById('checkAll');

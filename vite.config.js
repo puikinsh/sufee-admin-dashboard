@@ -60,6 +60,24 @@ export default defineConfig({
     host: process.env.VITE_HOST || true
   },
   plugins: [
+    // Inject in development and production, preserving relative paths for subdirectory previews.
+    {
+      name: 'dashboard-preferences',
+      transformIndexHtml(html) {
+        return html
+          .replace(/<meta charset=[^>]+>/i, '$&\n    <script src="./native-ui/prefs.js"></script>')
+          .replace(
+            '</head>',
+            [
+              '<link rel="stylesheet" href="./native-ui/base.css">',
+              '<link rel="stylesheet" href="./native-ui/template.css">',
+              '<script defer src="./native-ui/labels.js"></script>',
+              '<script defer src="./native-ui/page.js"></script>',
+              '</head>'
+            ].join('\n    ')
+          );
+      }
+    },
     // Build-time Handlebars partials.
     // Templates live in src/components/*.html and are inlined via {{> name ...}}
     // — see src/components/stat-card.html for an example.

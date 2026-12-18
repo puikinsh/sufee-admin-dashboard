@@ -21,33 +21,34 @@
                 <div data-breadcrumb data-breadcrumb-title="Dashboard" data-breadcrumb-path=""></div>
 
                 <!-- Main Content -->
-                <main class="content-area p-4">
+                <main class="content-area p-2 p-md-4">
                     <div class="container-fluid">
-                        <!-- Success Alert -->
-                        <div class="row">
-                            <div class="col-12 mb-4">
-                                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                                    <span class="badge bg-success me-2">Success</span>
-                                    You successfully read this important alert message.
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                                </div>
-                            </div>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                            <h1 class="h4 mb-0">Audience overview</h1>
+                            <nav class="d-flex flex-wrap gap-2" aria-label="Dashboard shortcuts">
+                                <a class="btn btn-outline-primary" href="index.html?tool=customize">
+                                    <i aria-hidden="true" class="fas fa-sliders me-2"></i>Build a layout
+                                </a>
+                                <a class="btn btn-primary" href="index.html?tool=analyst">
+                                    AI analyst<i aria-hidden="true" class="fas fa-arrow-right ms-2"></i>
+                                </a>
+                            </nav>
                         </div>
 
                         <!-- Widget Cards -->
-                        <div class="row g-4 mb-4">
+                        <div class="row g-3 g-lg-4 mb-4 audience-metrics" data-widget-title="Audience metrics">
                             {{> stat-card color="primary" value="10,468" label="Members online"
                                 chartId="widgetChart1" chartValues="65,59,84,84,51,55,40,65,59,84"}}
-                            {{> stat-card color="danger"  value="10,468" label="Members online"
+                            {{> stat-card color="danger"  value="826" label="New signups"
                                 chartId="widgetChart2" chartValues="28,48,40,59,86,27,90,28,48,40"}}
-                            {{> stat-card color="warning" value="10,468" label="Members online"
+                            {{> stat-card color="warning" value="2,614" label="Returning members"
                                 chartId="widgetChart3" chartValues="45,25,16,36,67,18,76,45,25,16"}}
-                            {{> stat-card color="success" value="10,468" label="Members online"
+                            {{> stat-card color="success" value="14,896" label="Sessions"
                                 chartId="widgetChart4" chartValues="12,19,27,43,52,31,48,12,19,27"}}
                         </div>
 
                         <!-- Social Media Cards -->
-                        <div class="row g-4 mb-4">
+                        <div class="row g-4 mb-4" data-widget-title="Social channels">
                             {{> social-card brand="facebook"
                                 iconClass="fab fa-facebook fa-3x"
                                 primaryValue="40k" primaryLabel="Friends"
@@ -70,7 +71,7 @@
                         </div>
 
                         <!-- Traffic Chart & World Map Row -->
-                        <div class="row g-4 mb-4 align-items-stretch">
+                        <div class="row g-4 mb-4 align-items-stretch" data-widget-title="Traffic and campaigns">
                             <!-- World Map - Left Side -->
                             <div class="col-xl-4 col-lg-6">
                                 <div class="card card-stretch">
@@ -95,12 +96,12 @@
                                             </div>
                                             <div class="col-4">
                                                 <div class="text-muted small">Total Visitors</div>
-                                                <strong>847K</strong>
+                                                <strong>11,610</strong>
                                                 <div class="text-info small">+8.3%</div>
                                             </div>
                                             <div class="col-4">
                                                 <div class="text-muted small">Countries</div>
-                                                <strong>126</strong>
+                                                <strong>10</strong>
                                                 <div class="text-warning small">+2 new</div>
                                             </div>
                                         </div>
@@ -111,76 +112,40 @@
                             <!-- Traffic Chart - Center, Taller -->
                             <div class="col-xl-5 col-lg-6">
                                 <div class="card card-stretch">
-                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                    <div id="traffic" class="card-header d-flex flex-wrap gap-3 justify-content-between align-items-center">
                                         <div>
-                                            <h5 class="card-title mb-0">Traffic</h5>
-                                            <small class="text-muted">October 2025</small>
+                                            <h2 class="h5 card-title mb-0">Traffic</h2>
+                                            <small class="text-body-secondary" data-traffic-caption></small>
+                                            <a class="small ms-1" href="index.html?tool=report">View details</a>
                                         </div>
-                                        <div class="d-flex gap-2">
-                                            <div class="btn-group" role="group">
-                                                <input
-                                                    type="radio"
-                                                    class="btn-check"
-                                                    name="period"
-                                                    id="day"
-                                                    autocomplete="off"
-                                                />
+                                        <div class="d-flex flex-wrap align-items-center gap-2">
+                                            <div class="btn-group" role="group" aria-label="Traffic period">
+                                                <input type="radio" class="btn-check" name="period" id="day" autocomplete="off" />
                                                 <label class="btn btn-outline-secondary btn-sm" for="day">Day</label>
-
-                                                <input
-                                                    type="radio"
-                                                    class="btn-check"
-                                                    name="period"
-                                                    id="month"
-                                                    autocomplete="off"
-                                                    checked
-                                                />
-                                                <label class="btn btn-outline-secondary btn-sm" for="month">
-                                                    Month
-                                                </label>
-
-                                                <input
-                                                    type="radio"
-                                                    class="btn-check"
-                                                    name="period"
-                                                    id="year"
-                                                    autocomplete="off"
-                                                />
+                                                <input type="radio" class="btn-check" name="period" id="month" autocomplete="off" checked />
+                                                <label class="btn btn-outline-secondary btn-sm" for="month">Month</label>
+                                                <input type="radio" class="btn-check" name="period" id="year" autocomplete="off" />
                                                 <label class="btn btn-outline-secondary btn-sm" for="year">Year</label>
                                             </div>
-                                            <button class="btn btn-primary btn-sm">
-                                                <i class="fas fa-download"></i>
+                                            <button type="button" class="btn btn-primary btn-sm" data-traffic-export aria-label="Download traffic CSV">
+                                                <i class="fas fa-download" aria-hidden="true"></i>
                                             </button>
                                         </div>
                                     </div>
                                     <div class="card-body">
-                                        <canvas id="trafficChart" height="280"></canvas>
+                                        <div class="traffic-plot">
+                                            <canvas id="trafficChart" aria-label="Visits and pageviews" role="img"></canvas>
+                                        </div>
                                     </div>
                                     <div class="card-footer">
-                                        <div class="row text-center g-3">
-                                            <div class="col-12 col-sm-4">
-                                                <div class="text-muted small">Visits</div>
-                                                <strong class="d-block text-nowrap">29,703 Users</strong>
-                                                <small class="text-muted">(40%)</small>
-                                                <div class="progress progress-thin mt-2">
-                                                    <div class="progress-bar bg-success" style="width: 40%"></div>
-                                                </div>
+                                        <div class="row text-center g-2" aria-live="polite">
+                                            <div class="col-6">
+                                                <span class="text-body-secondary small">Visits</span>
+                                                <strong class="d-block" data-traffic-visits></strong>
                                             </div>
-                                            <div class="col-12 col-sm-4">
-                                                <div class="text-muted small">Unique</div>
-                                                <strong class="d-block text-nowrap">24,093 Users</strong>
-                                                <small class="text-muted">(20%)</small>
-                                                <div class="progress progress-thin mt-2">
-                                                    <div class="progress-bar bg-info" style="width: 20%"></div>
-                                                </div>
-                                            </div>
-                                            <div class="col-12 col-sm-4">
-                                                <div class="text-muted small">Pageviews</div>
-                                                <strong class="d-block text-nowrap">78,706 Views</strong>
-                                                <small class="text-muted">(60%)</small>
-                                                <div class="progress progress-thin mt-2">
-                                                    <div class="progress-bar bg-warning" style="width: 60%"></div>
-                                                </div>
+                                            <div class="col-6">
+                                                <span class="text-body-secondary small">Pageviews</span>
+                                                <strong class="d-block" data-traffic-pageviews></strong>
                                             </div>
                                         </div>
                                     </div>
@@ -237,24 +202,13 @@
                                                     </div>
                                                 </div>
                                                 <div class="mt-3">
-                                                    <textarea
-                                                        class="form-control"
-                                                        rows="2"
-                                                        placeholder="What's happening?"
-                                                    ></textarea>
+                                                    <label for="campaign-note" class="small mb-1">Campaign note</label>
+                                                    <textarea class="form-control" rows="2" id="campaign-note" maxlength="1000" data-note placeholder="Plan your next campaign…"></textarea>
                                                 </div>
                                             </div>
                                             <div class="card-footer d-flex justify-content-between align-items-center">
-                                                <div>
-                                                    <a href="#" class="text-muted me-2">
-                                                        <i class="fas fa-camera"></i>
-                                                    </a>
-                                                    <a href="#" class="text-muted me-2">
-                                                        <i class="fas fa-map-marker-alt"></i>
-                                                    </a>
-                                                    <small class="text-muted">New Castle, UK</small>
-                                                </div>
-                                                <span class="badge bg-primary">32</span>
+                                                <small class="text-muted" role="status" data-note-state>Private draft</small>
+                                                <button type="button" class="btn btn-link btn-sm" data-clear-note>Clear</button>
                                             </div>
                                         </div>
                                     </div>

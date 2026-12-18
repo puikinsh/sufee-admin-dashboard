@@ -21,7 +21,9 @@ window.bootstrap = bootstrap;
 
 // Import Chart.js
 import Chart from 'chart.js/auto';
+import { bindChartPreferences } from './scripts/components/chart-preferences.js';
 window.Chart = Chart;
+bindChartPreferences(Chart);
 
 // Core application components
 import { App } from './scripts/app.js';
@@ -38,7 +40,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   await partialsLoader.loadAllPartials();
 
   partialsLoader.initializeSidebarActiveState();
-  partialsLoader.initializeHeader();
   app.onPartialsReady();
 
   // Signal to anything listening (e.g. in user code) that the chrome is in.

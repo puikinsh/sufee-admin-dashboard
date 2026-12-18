@@ -201,6 +201,13 @@ export default [
 
   {
     // Ignore patterns
-    ignores: ['dist/**', 'node_modules/**', 'public/**', '*.min.js', 'coverage/**']
+    ignores: [
+      'dist/**',
+      'node_modules/**',
+      'public/**',
+      'browser-tests/**',
+      '*.min.js',
+      'coverage/**'
+    ]
   }
 ];

@@ -30,6 +30,10 @@ export class WorldMap {
 
       // Generate sample data
       this.generateSampleData();
+      const total = this.data.reduce((sum, item) => sum + item.visitors, 0);
+      this.data.forEach(country => {
+        country.percentage = ((country.visitors / total) * 100).toFixed(1);
+      });
 
       // Create the actual map
       this.createMap();
@@ -40,11 +44,8 @@ export class WorldMap {
   }
 
   async loadLeaflet() {
-    // Import Leaflet CSS
-    const leafletCSS = document.createElement('link');
-    leafletCSS.rel = 'stylesheet';
-    leafletCSS.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-    document.head.appendChild(leafletCSS);
+    // Serve CSS with the matching installed Leaflet version.
+    await import('leaflet/dist/leaflet.css');
 
     // Import Leaflet JS
     const L = await import('leaflet');
@@ -60,7 +61,6 @@ export class WorldMap {
         name: 'United States',
         code: 'us',
         visitors: 4250,
-        percentage: 35.2,
         lat: 39.8283,
         lng: -98.5795
       },
@@ -68,32 +68,29 @@ export class WorldMap {
         name: 'United Kingdom',
         code: 'gb',
         visitors: 1890,
-        percentage: 15.7,
         lat: 55.3781,
         lng: -3.436
       },
-      { name: 'Germany', code: 'de', visitors: 1420, percentage: 11.8, lat: 51.1657, lng: 10.4515 },
-      { name: 'France', code: 'fr', visitors: 980, percentage: 8.1, lat: 46.2276, lng: 2.2137 },
-      { name: 'Canada', code: 'ca', visitors: 760, percentage: 6.3, lat: 56.1304, lng: -106.3468 },
+      { name: 'Germany', code: 'de', visitors: 1420, lat: 51.1657, lng: 10.4515 },
+      { name: 'France', code: 'fr', visitors: 980, lat: 46.2276, lng: 2.2137 },
+      { name: 'Canada', code: 'ca', visitors: 760, lat: 56.1304, lng: -106.3468 },
       {
         name: 'Australia',
         code: 'au',
         visitors: 650,
-        percentage: 5.4,
         lat: -25.2744,
         lng: 133.7751
       },
-      { name: 'Japan', code: 'jp', visitors: 540, percentage: 4.5, lat: 36.2048, lng: 138.2529 },
+      { name: 'Japan', code: 'jp', visitors: 540, lat: 36.2048, lng: 138.2529 },
       {
         name: 'Netherlands',
         code: 'nl',
         visitors: 420,
-        percentage: 3.5,
         lat: 52.1326,
         lng: 5.2913
       },
-      { name: 'Italy', code: 'it', visitors: 380, percentage: 3.2, lat: 41.8719, lng: 12.5674 },
-      { name: 'Spain', code: 'es', visitors: 320, percentage: 2.7, lat: 40.4637, lng: -3.7492 }
+      { name: 'Italy', code: 'it', visitors: 380, lat: 41.8719, lng: 12.5674 },
+      { name: 'Spain', code: 'es', visitors: 320, lat: 40.4637, lng: -3.7492 }
     ];
   }
 
@@ -121,7 +118,7 @@ export class WorldMap {
       this.map = this.L.map(this.container, {
         center: [20, 0], // Center on world
         zoom: 2,
-        scrollWheelZoom: true,
+        scrollWheelZoom: false,
         doubleClickZoom: true,
         boxZoom: true,
         keyboard: true,
@@ -129,10 +126,7 @@ export class WorldMap {
       });
 
       // Add OpenStreetMap tile layer
-      this.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors',
-        maxZoom: 18
-      }).addTo(this.map);
+      this.addTiles();
 
       // Add data points to the map
       this.addDataPoints();
@@ -176,17 +170,14 @@ export class WorldMap {
       this.map = this.L.map(this.container, {
         center: [20, 0],
         zoom: 2,
-        scrollWheelZoom: true,
+        scrollWheelZoom: false,
         doubleClickZoom: true,
         boxZoom: true,
         keyboard: true,
         zoomControl: true
       });
 
-      this.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors',
-        maxZoom: 18
-      }).addTo(this.map);
+      this.addTiles();
 
       this.addDataPoints();
     }
@@ -199,6 +190,43 @@ export class WorldMap {
         this.map.invalidateSize();
       }
     }, 100);
+  }
+
+  addTiles() {
+    const tiles = this.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors',
+      maxZoom: 18
+    });
+    let loaded = false;
+    tiles.once('tileload', () => {
+      loaded = true;
+    });
+    tiles.once('load', () => {
+      // Leaflet still reads the map after dispatching its load event.
+      window.queueMicrotask(() => {
+        if (loaded || !this.map) {
+          return;
+        }
+        this.map.remove();
+        this.map = null;
+        this.markers = [];
+        this.container.classList.add('overflow-auto');
+        const list = document.createElement('ol');
+        list.className = 'list-group list-group-flush';
+        list.setAttribute('aria-label', 'Visitors by country');
+        for (const country of this.data) {
+          const item = document.createElement('li');
+          item.className = 'list-group-item d-flex justify-content-between';
+          item.textContent = country.name;
+          const visitors = document.createElement('strong');
+          visitors.textContent = country.visitors.toLocaleString();
+          item.append(visitors);
+          list.append(item);
+        }
+        this.container.replaceChildren(list);
+      });
+    });
+    tiles.addTo(this.map);
   }
 
   addDataPoints() {
@@ -241,6 +269,7 @@ export class WorldMap {
 
       // Create marker
       const marker = this.L.marker([country.lat, country.lng], {
+        title: country.name,
         icon: customIcon
       }).addTo(this.map);
 

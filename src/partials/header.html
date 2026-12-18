@@ -8,41 +8,50 @@
                 <button
                     class="btn rounded-circle p-0 d-flex align-items-center justify-content-center me-3 d-lg-none"
                     id="sidebarToggleMobile"
+                    aria-label="Toggle navigation"
                     type="button"
                     style="width: 43px; height: 43px; background-color: #e74c3c; border: none; color: white"
                 >
                     <i class="fas fa-bars"></i>
                 </button>
-
                 <!-- Desktop menu toggle -->
                 <button
                     class="btn rounded-circle p-0 d-none d-lg-flex align-items-center justify-content-center me-3"
                     id="sidebarToggleDesktop"
+                    aria-label="Toggle navigation"
                     type="button"
                     style="width: 43px; height: 43px; background-color: #e74c3c; border: none; color: white"
                 >
                     <i class="fas fa-bars"></i>
                 </button>
-
                 <!-- Search trigger -->
-                <button class="btn btn-link text-secondary p-2 me-2" id="searchToggle">
+                <button
+                    class="btn btn-link text-secondary p-2 me-2"
+                    id="searchToggle"
+                    aria-label="Search pages"
+                    aria-haspopup="dialog"
+                >
                     <i class="fas fa-search"></i>
                 </button>
-
-                <!-- Search Form -->
-                <form class="search-form d-none flex-grow-1" action="#" method="GET" style="max-width: 400px">
-                    <div class="input-group">
-                        <input type="search" class="form-control" placeholder="Search..." aria-label="Search" />
-                        <button class="btn btn-outline-secondary" type="submit">
-                            <i class="fas fa-search"></i>
-                        </button>
-                        <button class="btn btn-outline-secondary" type="button" id="searchClose">
-                            <i class="fas fa-times"></i>
-                        </button>
+                <dialog
+                    id="page-search"
+                    aria-labelledby="page-search-title"
+                    class="rounded border-0 shadow bg-body text-body"
+                >
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h2 class="h5 mb-0" id="page-search-title">Search pages</h2>
+                        <button class="btn-close" type="button" aria-label="Close search" data-close></button>
                     </div>
-                </form>
+                    <input
+                        type="search"
+                        class="form-control mb-2"
+                        placeholder="Traffic, projects, charts…"
+                        aria-label="Search pages"
+                        autofocus
+                    />
+                    <div data-results class="list-group"></div>
+                </dialog>
             </div>
-
             <!-- Right side -->
             <div class="d-flex align-items-center">
                 <!-- Theme Toggle -->
@@ -55,13 +64,13 @@
                 >
                     <i class="fa fa-moon"></i>
                 </button>
-
                 <!-- Notifications Dropdown -->
-                <div class="dropdown">
+                <div class="dropdown" data-updates>
                     <button
                         class="btn btn-link text-secondary position-relative p-2"
                         type="button"
                         data-bs-toggle="dropdown"
+                        aria-label="Notifications"
                         aria-expanded="false"
                     >
                         <i class="fas fa-bell"></i>
@@ -73,10 +82,22 @@
                         </span>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="width: 350px; max-width: 90vw">
-                        <li><h6 class="dropdown-header bg-body-tertiary fw-bold py-3 px-3">Notifications</h6></li>
+                        <li>
+                            <h6
+                                class="dropdown-header bg-body-tertiary fw-bold d-flex justify-content-between align-items-center py-2 px-3"
+                            >
+                                Notifications
+                                <button type="button" class="btn btn-link btn-sm" data-mark>Mark all read</button>
+                            </h6>
+                        </li>
                         <li><hr class="dropdown-divider my-0" /></li>
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#" style="white-space: normal">
+                            <a
+                                class="dropdown-item py-2 px-3"
+                                href="index.html#traffic"
+                                data-update="traffic"
+                                style="white-space: normal"
+                            >
                                 <div class="d-flex align-items-start">
                                     <div class="flex-shrink-0">
                                         <div
@@ -89,7 +110,7 @@
                                     <div class="flex-grow-1 ms-2" style="min-width: 0">
                                         <div class="small text-muted">December 12, 2025</div>
                                         <div class="fw-semibold" style="font-size: 13px; line-height: 1.3">
-                                            A new monthly report is ready to download!
+                                            Your traffic report is ready.
                                         </div>
                                     </div>
                                 </div>
@@ -97,7 +118,12 @@
                         </li>
                         <li><hr class="dropdown-divider my-0" /></li>
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#" style="white-space: normal">
+                            <a
+                                class="dropdown-item py-2 px-3"
+                                href="index.html?tool=billing"
+                                data-update="billing"
+                                style="white-space: normal"
+                            >
                                 <div class="d-flex align-items-start">
                                     <div class="flex-shrink-0">
                                         <div
@@ -110,7 +136,7 @@
                                     <div class="flex-grow-1 ms-2" style="min-width: 0">
                                         <div class="small text-muted">December 7, 2025</div>
                                         <div class="fw-semibold" style="font-size: 13px; line-height: 1.3">
-                                            $290.29 has been deposited into your account!
+                                            A new invoice is available.
                                         </div>
                                     </div>
                                 </div>
@@ -118,7 +144,12 @@
                         </li>
                         <li><hr class="dropdown-divider my-0" /></li>
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#" style="white-space: normal">
+                            <a
+                                class="dropdown-item py-2 px-3"
+                                href="index.html?tool=usage"
+                                data-update="usage"
+                                style="white-space: normal"
+                            >
                                 <div class="d-flex align-items-start">
                                     <div class="flex-shrink-0">
                                         <div
@@ -134,7 +165,7 @@
                                     <div class="flex-grow-1 ms-2" style="min-width: 0">
                                         <div class="small text-muted">December 2, 2025</div>
                                         <div class="fw-semibold" style="font-size: 13px; line-height: 1.3">
-                                            Spending Alert: We've noticed unusually high spending.
+                                            Review your AI usage for the month.
                                         </div>
                                     </div>
                                 </div>
@@ -142,17 +173,19 @@
                         </li>
                         <li><hr class="dropdown-divider my-0" /></li>
                         <li class="text-center">
-                            <a class="dropdown-item py-2 text-primary fw-semibold px-3" href="#">Show All Alerts</a>
+                            <a class="dropdown-item py-2 text-primary fw-semibold px-3" href="index.html?tool=analyst">
+                                Explore reports
+                            </a>
                         </li>
                     </ul>
                 </div>
-
                 <!-- Messages Dropdown -->
-                <div class="dropdown">
+                <div class="dropdown" data-updates>
                     <button
                         class="btn btn-link text-secondary position-relative p-2"
                         type="button"
                         data-bs-toggle="dropdown"
+                        aria-label="Messages"
                         aria-expanded="false"
                     >
                         <i class="fas fa-envelope"></i>
@@ -164,10 +197,22 @@
                         </span>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="width: 350px; max-width: 90vw">
-                        <li><h6 class="dropdown-header bg-body-tertiary fw-bold py-3 px-3">Messages</h6></li>
+                        <li>
+                            <h6
+                                class="dropdown-header bg-body-tertiary fw-bold d-flex justify-content-between align-items-center py-2 px-3"
+                            >
+                                Messages
+                                <button type="button" class="btn btn-link btn-sm" data-mark>Mark all read</button>
+                            </h6>
+                        </li>
                         <li><hr class="dropdown-divider my-0" /></li>
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#" style="white-space: normal">
+                            <a
+                                class="dropdown-item py-2 px-3"
+                                href="index.html?tool=chat"
+                                data-update="chat"
+                                style="white-space: normal"
+                            >
                                 <div class="d-flex align-items-start">
                                     <img
                                         src="images/admin.jpg"
@@ -188,7 +233,12 @@
                         </li>
                         <li><hr class="dropdown-divider my-0" /></li>
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#" style="white-space: normal">
+                            <a
+                                class="dropdown-item py-2 px-3"
+                                href="index.html?tool=email"
+                                data-update="inbox"
+                                style="white-space: normal"
+                            >
                                 <div class="d-flex align-items-start">
                                     <img
                                         src="images/admin.jpg"
@@ -209,57 +259,45 @@
                         </li>
                         <li><hr class="dropdown-divider my-0" /></li>
                         <li class="text-center">
-                            <a class="dropdown-item py-2 text-primary fw-semibold px-3" href="#">Read All Messages</a>
+                            <a class="dropdown-item py-2 text-primary fw-semibold px-3" href="index.html?tool=email">
+                                Open Inbox
+                            </a>
                         </li>
                     </ul>
                 </div>
-
                 <!-- Language Selector -->
                 <div class="dropdown">
                     <button
                         class="btn btn-link text-secondary p-2 d-flex align-items-center"
                         type="button"
                         data-bs-toggle="dropdown"
+                        aria-label="Language"
                         aria-expanded="false"
                     >
                         <i class="fas fa-globe me-1"></i>
-                        <span class="d-none d-sm-inline small">EN</span>
+                        <span class="d-none d-sm-inline small" data-language>EN</span>
                         <i class="fas fa-chevron-down ms-1" style="font-size: 10px"></i>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="min-width: 150px">
+                        <li class="dropdown-header">Language</li>
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#">
-                                <i class="fi fi-us me-2"></i>
-                                English
-                            </a>
+                            <a class="dropdown-item py-2 px-3" lang="en" data-locale="en" href="?lang=en">English</a>
                         </li>
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#">
-                                <i class="fi fi-fr me-2"></i>
-                                French
-                            </a>
+                            <a class="dropdown-item py-2 px-3" lang="es" data-locale="es" href="?lang=es">Español</a>
                         </li>
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#">
-                                <i class="fi fi-es me-2"></i>
-                                Spanish
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item py-2 px-3" href="#">
-                                <i class="fi fi-it me-2"></i>
-                                Italian
-                            </a>
+                            <a class="dropdown-item py-2 px-3" lang="ar" data-locale="ar" href="?lang=ar">العربية</a>
                         </li>
                     </ul>
                 </div>
-
                 <!-- User Dropdown -->
                 <div class="dropdown">
                     <button
                         class="btn btn-link text-decoration-none p-2 d-flex align-items-center"
                         type="button"
                         data-bs-toggle="dropdown"
+                        aria-label="Account"
                         aria-expanded="false"
                     >
                         <img src="images/admin.jpg" alt="User" class="rounded-circle me-2" width="32" height="32" />
@@ -270,13 +308,13 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="min-width: 180px">
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#">
+                            <a class="dropdown-item py-2 px-3" href="index.html?tool=team">
                                 <i class="fas fa-user me-2"></i>
-                                My Profile
+                                Team settings
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#">
+                            <a class="dropdown-item py-2 px-3" href="index.html?tool=theme">
                                 <i class="fas fa-cog me-2"></i>
                                 Settings
                             </a>
@@ -284,20 +322,20 @@
                         <li>
                             <a
                                 class="dropdown-item py-2 px-3 d-flex align-items-center justify-content-between"
-                                href="#"
+                                href="index.html?tool=automations"
                             >
                                 <span>
                                     <i class="fas fa-bell me-2"></i>
                                     Notifications
                                 </span>
-                                <span class="badge bg-primary rounded-pill">42</span>
+                                <span class="badge bg-primary rounded-pill">Rules</span>
                             </a>
                         </li>
                         <li><hr class="dropdown-divider" /></li>
                         <li>
-                            <a class="dropdown-item py-2 px-3" href="#">
+                            <a class="dropdown-item py-2 px-3" href="page-login.html">
                                 <i class="fas fa-power-off me-2"></i>
-                                Logout
+                                Demo sign-in
                             </a>
                         </li>
                     </ul>
